@@ -1,0 +1,26 @@
+package githubproxy;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/users")
+public class GithubProxyController {
+    private final GithubService service;
+
+    public GithubProxyController(GithubService service) {
+        this.service = service;
+    }
+
+    @GetMapping("/{username}/repos")
+    public ResponseEntity<List<Repository>> listRepos(@PathVariable String username) {
+        var repos = service.listNonForksWithBranches(username);
+        return ResponseEntity.ok(repos);
+    }
+}
+
